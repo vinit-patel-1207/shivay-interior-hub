@@ -3,6 +3,7 @@ import Img from '@/components/common/Img.astro';
 import Button from '@/components/common/Button.astro';
 import type { PhotoKey } from '@/data/images';
 import { whatsappUrl, defaultEnquiry } from '@/utils/whatsapp';
+import { consultHref } from '@/data/site';
 interface Props { title?: string; text?: string; image?: PhotoKey; whatsappMessage?: string }
 const {
   title = 'Let’s Create Beautiful Spaces Together.',
@@ -23,7 +24,7 @@ const {
         <h2 class="display-lg mt-5 max-w-[14ch] text-cream">{title}</h2>
         <p class="mt-6 max-w-md text-ivory">{text}</p>
         <div class="mt-9 flex flex-wrap gap-4">
-          <Button href="/contact" variant="light">Book a Consultation</Button>
+          <Button href={consultHref} variant="light">Book a Consultation</Button>
           <Button href={whatsappUrl(whatsappMessage)} variant="ghost-light" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</Button>
         </div>
       </div>

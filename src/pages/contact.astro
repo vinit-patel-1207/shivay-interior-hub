@@ -60,7 +60,7 @@ const labelCls = 'text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-t
             {site.email && (
               <li class={rowCls}>
                 <Mail size={18} class="mt-1 shrink-0 text-brown" aria-hidden="true" />
-                <div><p class={labelCls}>Email</p><a href={`mailto:${site.email}`} class="break-all text-[1.05rem] hover:underline">{site.email}</a></div>
+                <div><p class={labelCls}>Email</p><a href={`mailto:${site.email}`} class="text-[0.98rem] [overflow-wrap:anywhere] hover:underline">{site.email}</a></div>
               </li>
             )}
             {site.address && (

@@ -1,7 +1,7 @@
 ---
 import { Phone, Mail, MapPin, Clock, MessageCircle } from '@lucide/astro';
 import Logo from '@/components/common/Logo.astro';
-import { site } from '@/data/site';
+import { site, consultHref } from '@/data/site';
 import { services } from '@/data/services';
 import { productCategories } from '@/data/products';
 import { whatsappUrl, defaultEnquiry } from '@/utils/whatsapp';
@@ -68,7 +68,7 @@ const headCls = 'mb-5 font-[family-name:var(--font-sans)] text-[0.72rem] font-se
           {site.hours && (
             <li class="flex items-start gap-3"><Clock size={16} class="mt-1 shrink-0" aria-hidden="true" />{site.hours}</li>
           )}
-          <li><a href="/contact" class="link-line mt-2">Book a consultation</a></li>
+          <li><a href={consultHref} class="link-line mt-2">Book a consultation</a></li>
         </ul>
         {socials.length > 0 && (
           <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[0.78rem] font-semibold uppercase tracking-[0.14em]">

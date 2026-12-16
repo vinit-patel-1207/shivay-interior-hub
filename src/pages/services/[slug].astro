@@ -8,7 +8,7 @@ import ServiceCard from '@/components/cards/ServiceCard.astro';
 import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
 import { services, getService, type Service } from '@/data/services';
 import { photoUrl } from '@/data/images';
-import { site } from '@/data/site';
+import { site, consultHref } from '@/data/site';
 import { whatsappUrl, serviceEnquiry } from '@/utils/whatsapp';
 
 export function getStaticPaths() {
@@ -44,7 +44,7 @@ const serviceSchema = {
   <PageHero eyebrow="Service" title={service.title} text={service.intro} image={service.heroImage} crumbs={crumbs}>
     <div class="mt-9 flex flex-wrap gap-4" data-hero-item>
       <Button href={whatsappUrl(serviceEnquiry(service.title))} variant="light" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</Button>
-      <Button href="/contact" variant="ghost-light">Book a Consultation</Button>
+      <Button href={consultHref} variant="ghost-light">Book a Consultation</Button>
     </div>
   </PageHero>
 

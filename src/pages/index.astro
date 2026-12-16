@@ -13,6 +13,7 @@ import { ArrowRight, ArrowDown } from '@lucide/astro';
 import { homeServiceCards } from '@/data/services';
 import { productCategories } from '@/data/products';
 import { photoUrl } from '@/data/images';
+import { consultHref } from '@/data/site';
 
 const highlights = [
   { title: 'Thoughtful Design', text: 'Spaces planned around how you actually live and work.' },
@@ -57,7 +58,7 @@ const wide = [true, true, false, false, false, true, true];
         </p>
         <div class="mt-9 flex flex-wrap gap-4" data-hero-item>
           <Button href="/projects" variant="light">Explore Our Work</Button>
-          <Button href="/contact" variant="ghost-light">Book a Consultation</Button>
+          <Button href={consultHref} variant="ghost-light">Book a Consultation</Button>
         </div>
       </div>
 

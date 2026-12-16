@@ -13,9 +13,9 @@ export const site = {
     'Shivay Interior Hub offers 3D interior design, turnkey projects, customised furniture, wooden and PVC solutions, and hardware materials — wholesale and retail.',
 
   /** WhatsApp number in international format, digits only — e.g. "919876543210". */
-  whatsappNumber: '',
+  whatsappNumber: '916353282177',
   /** Display phone number, e.g. "+91 98765 43210". */
-  phone: '',
+  phone: '+91 63532 82177',
   email: 'shivayinteriorhub01@gmail.com',
   /** Full postal address (single line or with \n). */
   address: 'G-1, Vedant Residency,\nNear Maruti Suzuki Showroom,\nVastral, Ahmedabad, Gujarat 382418',
@@ -46,6 +46,9 @@ export const site = {
 
   credit: { label: 'Twinflow Solutions', url: 'https://www.twinflowsolutions.com' },
 } as const;
+
+/** Where every "Book a Consultation" button goes: a phone call when a number is set, otherwise the contact page. */
+export const consultHref = site.phone ? `tel:${site.phone.replace(/[^\d+]/g, '')}` : '/contact';
 
 export const mainNav = [
   { label: 'Home', href: '/' },

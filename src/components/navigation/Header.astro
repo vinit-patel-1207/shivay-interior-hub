@@ -1,7 +1,7 @@
 ---
 import { ChevronDown, Menu, X, ArrowRight } from '@lucide/astro';
 import Logo from '@/components/common/Logo.astro';
-import { mainNav } from '@/data/site';
+import { mainNav, consultHref } from '@/data/site';
 import { services } from '@/data/services';
 import { productCategories } from '@/data/products';
 
@@ -23,7 +23,7 @@ const menus = {
       <Logo variant="both" class="h-11 w-auto lg:h-14" eager />
     </a>
 
-    <nav aria-label="Primary" class="hidden lg:block">
+    <nav aria-label="Primary" class="hidden xl:block">
       <ul class="flex items-center gap-6 xl:gap-10">
         {mainNav.map((item) => (
           item.menu ? (
@@ -52,10 +52,10 @@ const menus = {
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href="/contact" class="btn header-cta hidden !min-h-11 whitespace-nowrap !px-5 !py-2 sm:inline-flex">
+      <a href={consultHref} class="btn header-cta hidden !min-h-11 whitespace-nowrap !px-5 !py-2 sm:inline-flex">
         <span>Book a Consultation</span>
       </a>
-      <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-current lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
+      <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-current xl:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
         <Menu size={20} aria-hidden="true" />
       </button>
     </div>
@@ -90,7 +90,7 @@ const menus = {
       </ul>
     </nav>
     <div class="m-item mt-8" style="--i:7">
-      <a href="/contact" class="btn btn-light w-full"><span>Book a Consultation</span><ArrowRight size={16} aria-hidden="true" /></a>
+      <a href={consultHref} class="btn btn-light w-full"><span>Book a Consultation</span><ArrowRight size={16} aria-hidden="true" /></a>
     </div>
   </div>
 </div>
