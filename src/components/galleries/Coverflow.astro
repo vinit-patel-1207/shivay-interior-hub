@@ -1,0 +1,42 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import Img from '@/components/common/Img.astro';
+import { gallery, projectCategories } from '@/data/projects';
+
+const items = gallery.slice(0, 12);
+const cats = projectCategories.filter((c) => items.some((i) => i.category === c));
+---
+<div data-coverflow>
+  <div class="container-x">
+    <div class="no-scrollbar -mx-1 flex gap-2.5 overflow-x-auto px-1 py-1" role="group" aria-label="Filter by space type" data-reveal>
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      {cats.map((c) => <button type="button" class="chip" aria-pressed="false" data-filter={c}>{c}</button>)}
+    </div>
+  </div>
+
+  <div class="coverflow mt-4" data-reveal>
+    <ul class="coverflow-track no-scrollbar" tabindex="0" aria-label="Design inspiration gallery — scroll horizontally" data-coverflow-track>
+      {items.map((item) => (
+        <li class="coverflow-card" data-category={item.category}>
+          <figure class="overflow-hidden rounded-2xl bg-ivory shadow-[var(--shadow-lift)]">
+            <div class="frame aspect-[3/2]">
+              <Img photo={item.image} alt={item.alt} ratio={1.5} sizes="(min-width:920px) 660px, 72vw" widths={[480, 720, 960, 1320]} />
+            </div>
+            <figcaption class="flex items-center justify-between gap-4 bg-white px-5 py-4">
+              <span class="font-[family-name:var(--font-display)] text-[1.35rem] leading-tight text-brown">{item.title}</span>
+              <span class="shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-taupe-deep">{item.category}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="container-x flex items-center justify-between gap-6">
+    <p class="max-w-md text-[0.82rem] text-ink-soft">Design inspiration — representative imagery, not completed Shivay Interior Hub projects.</p>
+    <div class="flex shrink-0 gap-3">
+      <button type="button" class="grid h-12 w-12 place-items-center rounded-full border border-brown text-brown transition-colors hover:bg-brown hover:text-cream" aria-label="Previous image" data-coverflow-prev><ArrowLeft size={18} aria-hidden="true" /></button>
+      <button type="button" class="grid h-12 w-12 place-items-center rounded-full border border-brown text-brown transition-colors hover:bg-brown hover:text-cream" aria-label="Next image" data-coverflow-next><ArrowRight size={18} aria-hidden="true" /></button>
+    </div>
+  </div>
+</div>

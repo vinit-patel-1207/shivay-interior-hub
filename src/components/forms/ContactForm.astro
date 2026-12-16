@@ -1,0 +1,78 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { site } from '@/data/site';
+import { services } from '@/data/services';
+
+const viaWhatsApp = !site.formEndpoint;
+const projectTypes = ['Home / Residential', 'Office', 'Shop / Showroom', 'Other commercial space', 'Material or product purchase', 'Other'];
+const budgets = ['Under ₹2 lakh', '₹2 – 5 lakh', '₹5 – 10 lakh', '₹10 – 25 lakh', 'Above ₹25 lakh', 'Not sure yet'];
+---
+<form
+  class="grid gap-5 sm:grid-cols-2"
+  novalidate
+  data-contact-form
+  data-endpoint={site.formEndpoint}
+  data-wa={site.whatsappNumber}
+>
+  <div class="field">
+    <label for="cf-name">Full name <span aria-hidden="true">*</span></label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err" />
+    <p class="error" id="cf-name-err">Please enter your full name.</p>
+  </div>
+  <div class="field">
+    <label for="cf-phone">Phone number <span aria-hidden="true">*</span></label>
+    <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="cf-phone-err" />
+    <p class="error" id="cf-phone-err">Please enter a valid phone number.</p>
+  </div>
+  <div class="field">
+    <label for="cf-email">Email</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" aria-describedby="cf-email-err" />
+    <p class="error" id="cf-email-err">Please enter a valid email address.</p>
+  </div>
+  <div class="field">
+    <label for="cf-service">Service required <span aria-hidden="true">*</span></label>
+    <select id="cf-service" name="service" required aria-describedby="cf-service-err">
+      <option value="">Select a service</option>
+      {services.map((s) => <option value={s.title}>{s.title}</option>)}
+      <option value="Product / material enquiry">Product / material enquiry</option>
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+    <p class="error" id="cf-service-err">Please choose a service.</p>
+  </div>
+  <div class="field">
+    <label for="cf-type">Project type</label>
+    <select id="cf-type" name="projectType">
+      <option value="">Select a project type</option>
+      {projectTypes.map((t) => <option value={t}>{t}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for="cf-budget">Budget range <span class="font-normal normal-case tracking-normal text-ink-soft">(optional)</span></label>
+    <select id="cf-budget" name="budget">
+      <option value="">Prefer not to say</option>
+      {budgets.map((b) => <option value={b}>{b}</option>)}
+    </select>
+  </div>
+  <div class="field sm:col-span-2">
+    <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+    <textarea id="cf-message" name="message" rows="5" required minlength="10" aria-describedby="cf-message-err"></textarea>
+    <p class="error" id="cf-message-err">Please tell us a little about your requirement (at least 10 characters).</p>
+  </div>
+
+  {/* Honeypot — hidden from people, tempting for bots */}
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label for="cf-company">Company website</label>
+    <input id="cf-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="sm:col-span-2">
+    <button type="submit" class="btn btn-primary w-full sm:w-auto" data-contact-submit>
+      <span>{viaWhatsApp ? 'Send Enquiry via WhatsApp' : 'Send Enquiry'}</span>
+      <ArrowRight size={16} aria-hidden="true" />
+    </button>
+    {viaWhatsApp && (
+      <p class="mt-3 text-[0.82rem] text-ink-soft">Your details open as a ready-to-send WhatsApp message — nothing is sent until you press send in WhatsApp.</p>
+    )}
+    <p class="mt-4 hidden rounded-xl border px-5 py-4 text-[0.95rem]" role="status" aria-live="polite" data-contact-status></p>
+  </div>
+</form>

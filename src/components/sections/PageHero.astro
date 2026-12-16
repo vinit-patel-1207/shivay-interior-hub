@@ -1,0 +1,27 @@
+---
+import Img from '@/components/common/Img.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import type { PhotoKey } from '@/data/images';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  image: PhotoKey;
+  alt?: string;
+  crumbs: { label: string; href?: string }[];
+}
+const { eyebrow, title, text, image, alt = '', crumbs } = Astro.props;
+---
+<section class="on-dark relative flex min-h-[70svh] items-end overflow-hidden bg-brown-deep text-cream lg:min-h-[78svh]" data-hero>
+  <div class="absolute inset-0 overflow-hidden" data-hero-frame>
+    <Img photo={image} alt={alt} eager ratio={1.9} sizes="100vw" class="h-full w-full scale-110 object-cover" data-hero-img />
+    <div class="absolute inset-0 bg-gradient-to-t from-brown-deep/90 via-brown-deep/50 to-brown-deep/45"></div>
+  </div>
+  <div class="container-x relative pb-14 pt-40 lg:pb-20">
+    <div data-hero-item><Breadcrumbs items={crumbs} /></div>
+    {eyebrow && <p class="eyebrow mt-8" data-hero-item>{eyebrow}</p>}
+    <h1 class="display-xl mt-5 max-w-[16ch] text-cream" data-split data-hero-title>{title}</h1>
+    {text && <p class="mt-6 max-w-xl text-[1.05rem] text-ivory lg:text-[1.15rem]" data-hero-item>{text}</p>}
+    <slot />
+  </div>
+</section>

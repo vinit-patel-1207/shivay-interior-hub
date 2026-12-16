@@ -1,0 +1,97 @@
+---
+import { Phone, Mail, MapPin, Clock, MessageCircle } from '@lucide/astro';
+import Logo from '@/components/common/Logo.astro';
+import { site } from '@/data/site';
+import { services } from '@/data/services';
+import { productCategories } from '@/data/products';
+import { whatsappUrl, defaultEnquiry } from '@/utils/whatsapp';
+
+const year = new Date().getFullYear();
+const quick = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Products', href: '/products' },
+  { label: 'Contact', href: '/contact' },
+];
+const socials = Object.entries(site.social).filter(([, url]) => url);
+const linkCls = 'inline-block py-1.5 text-[0.95rem] text-ivory/85 transition-colors hover:text-cream';
+const headCls = 'mb-5 font-[family-name:var(--font-sans)] text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-sand';
+---
+
+<footer class="on-dark relative overflow-hidden bg-brown text-ivory">
+  <div class="container-x py-16 lg:py-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-3">
+        <a href="/" aria-label="Shivay Interior Hub — home" class="inline-block">
+          <Logo variant="light" class="h-20 w-auto" />
+        </a>
+        <p class="mt-4 text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-sand">{site.tagline}</p>
+        <p class="mt-5 max-w-sm text-[0.95rem] text-ivory/85">
+          Interior design, turnkey execution, customised furniture, wooden and PVC materials, and hardware — complete interior solutions under one roof.
+        </p>
+      </div>
+
+      <nav aria-label="Quick links" class="lg:col-span-2">
+        <h2 class={headCls}>Quick Links</h2>
+        <ul>{quick.map((l) => <li><a href={l.href} class={linkCls}>{l.label}</a></li>)}</ul>
+      </nav>
+
+      <nav aria-label="Services" class="lg:col-span-2">
+        <h2 class={headCls}>Services</h2>
+        <ul>{services.map((s) => <li><a href={`/services/${s.slug}`} class={linkCls}>{s.title}</a></li>)}</ul>
+      </nav>
+
+      <nav aria-label="Products" class="lg:col-span-2">
+        <h2 class={headCls}>Products</h2>
+        <ul>{productCategories.map((c) => <li><a href={`/products/${c.slug}`} class={linkCls}>{c.title}</a></li>)}</ul>
+      </nav>
+
+      <div class="lg:col-span-3">
+        <h2 class={headCls}>Contact Us</h2>
+        <ul class="space-y-3 text-[0.95rem] text-ivory/85">
+          {site.phone && (
+            <li><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} class="flex items-start gap-3 hover:text-cream"><Phone size={16} class="mt-1 shrink-0" aria-hidden="true" />{site.phone}</a></li>
+          )}
+          <li>
+            <a href={whatsappUrl(defaultEnquiry)} target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 hover:text-cream">
+              <MessageCircle size={16} class="mt-1 shrink-0" aria-hidden="true" />Chat on WhatsApp
+            </a>
+          </li>
+          {site.email && (
+            <li><a href={`mailto:${site.email}`} class="flex items-start gap-3 break-all hover:text-cream"><Mail size={16} class="mt-1 shrink-0" aria-hidden="true" />{site.email}</a></li>
+          )}
+          {site.address && (
+            <li><a href={site.mapLinkUrl} target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 hover:text-cream" aria-label={`${site.address.split('\n').join(' ')} — open in Google Maps (new tab)`}><MapPin size={16} class="mt-1 shrink-0" aria-hidden="true" /><span class="whitespace-pre-line">{site.address}</span></a></li>
+          )}
+          {site.hours && (
+            <li class="flex items-start gap-3"><Clock size={16} class="mt-1 shrink-0" aria-hidden="true" />{site.hours}</li>
+          )}
+          <li><a href="/contact" class="link-line mt-2">Book a consultation</a></li>
+        </ul>
+        {socials.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[0.78rem] font-semibold uppercase tracking-[0.14em]">
+            {socials.map(([name, url]) => (
+              <li><a href={url} target="_blank" rel="noopener noreferrer" class="text-ivory/85 hover:text-cream">{name}</a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/15">
+    <div class="container-x flex flex-col gap-3 py-6 text-[0.82rem] text-ivory/80 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:!pr-24">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p class="pr-16 lg:pr-0">
+        Design &amp; developed by
+        <a href={site.credit.url} target="_blank" rel="noopener" class="font-semibold text-cream underline decoration-cream/40 underline-offset-4 hover:decoration-cream">www.twinflowsolutions.com</a>
+      </p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        <li><a href="/privacy-policy" class="hover:text-cream">Privacy Policy</a></li>
+        <li><a href="/terms-and-conditions" class="hover:text-cream">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

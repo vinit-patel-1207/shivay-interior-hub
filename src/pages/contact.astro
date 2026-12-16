@@ -1,0 +1,102 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ContactForm from '@/components/forms/ContactForm.astro';
+import Img from '@/components/common/Img.astro';
+import { Phone, Mail, MapPin, Clock, MessageCircle, ArrowRight } from '@lucide/astro';
+import { site } from '@/data/site';
+import { photoUrl } from '@/data/images';
+import { whatsappUrl, defaultEnquiry } from '@/utils/whatsapp';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact' }];
+const rowCls = 'flex items-start gap-4 border-t border-sand py-5';
+const labelCls = 'text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-taupe-deep';
+---
+
+<Base
+  title="Contact & Consultation"
+  description="Book a consultation with Shivay Interior Hub for interior design, turnkey projects, customised furniture, materials and hardware. Reach us on WhatsApp."
+  image={photoUrl('console', 1200, 630)}
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    eyebrow="Contact & consultation"
+    title="Let’s talk about your space."
+    text="Share a few details about your requirement. We will understand what you need and suggest the right next step."
+    image="console"
+    alt="Warm interior vignette with console table and round mirror"
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container-x grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow mb-5" data-reveal>Consultation form</p>
+        <h2 class="display-lg" data-split>Tell us what you have in mind.</h2>
+        <p class="lead mt-5" data-reveal>Fields marked * are required.</p>
+        <div class="mt-10 rounded-2xl border border-sand/70 bg-white p-6 shadow-[var(--shadow-soft)] sm:p-10" data-reveal>
+          <ContactForm />
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 lg:col-start-9" aria-label="Contact details">
+        <div class="lg:sticky lg:top-32" data-reveal>
+          <div class="on-dark rounded-2xl bg-brown p-8 text-cream">
+            <p class="eyebrow">Fastest response</p>
+            <h2 class="mt-4 text-[2rem] text-cream">Chat with us on WhatsApp</h2>
+            <p class="mt-3 text-[0.95rem] text-ivory">Send photos, measurements or a material list and get a direct reply.</p>
+            <a href={whatsappUrl(defaultEnquiry)} target="_blank" rel="noopener noreferrer" class="btn btn-light mt-7 w-full">
+              <MessageCircle size={16} aria-hidden="true" /><span>WhatsApp Consultation</span>
+            </a>
+          </div>
+
+          <ul class="mt-8 border-b border-sand">
+            {site.phone && (
+              <li class={rowCls}>
+                <Phone size={18} class="mt-1 shrink-0 text-brown" aria-hidden="true" />
+                <div><p class={labelCls}>Phone</p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} class="text-[1.05rem] hover:underline">{site.phone}</a></div>
+              </li>
+            )}
+            {site.email && (
+              <li class={rowCls}>
+                <Mail size={18} class="mt-1 shrink-0 text-brown" aria-hidden="true" />
+                <div><p class={labelCls}>Email</p><a href={`mailto:${site.email}`} class="break-all text-[1.05rem] hover:underline">{site.email}</a></div>
+              </li>
+            )}
+            {site.address && (
+              <li class={rowCls}>
+                <MapPin size={18} class="mt-1 shrink-0 text-brown" aria-hidden="true" />
+                <div><p class={labelCls}>Visit us</p><p class="whitespace-pre-line text-[1.05rem]">{site.address}</p><a href={site.mapLinkUrl} target="_blank" rel="noopener noreferrer" class="link-line mt-3 !text-[0.72rem]">Get directions</a></div>
+              </li>
+            )}
+            {site.hours && (
+              <li class={rowCls}>
+                <Clock size={18} class="mt-1 shrink-0 text-brown" aria-hidden="true" />
+                <div><p class={labelCls}>Business hours</p><p class="text-[1.05rem]">{site.hours}</p></div>
+              </li>
+            )}
+            <li class={rowCls}>
+              <ArrowRight size={18} class="mt-1 shrink-0 text-brown" aria-hidden="true" />
+              <div>
+                <p class={labelCls}>What happens next</p>
+                <p class="text-[0.98rem] text-ink-soft">We review your requirement, ask any questions we need, and suggest a consultation or share the options you asked for.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="frame mt-8 aspect-[4/3] rounded-2xl">
+            <Img photo="livingCozy" alt="Cosy living room corner with a tan sofa and plants" ratio={4 / 3} sizes="(min-width:1024px) 30vw, 92vw" widths={[360, 540, 800]} />
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {site.mapEmbedUrl && (
+    <section class="container-x pb-[clamp(4.5rem,10vw,9rem)]" aria-label="Map">
+      <div class="overflow-hidden rounded-2xl border border-sand">
+        <iframe src={site.mapEmbedUrl} title={`Map showing the location of ${site.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-[26rem] w-full border-0"></iframe>
+      </div>
+    </section>
+  )}
+</Base>

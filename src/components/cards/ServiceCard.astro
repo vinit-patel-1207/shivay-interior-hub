@@ -1,0 +1,24 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Img from '@/components/common/Img.astro';
+import type { PhotoKey } from '@/data/images';
+interface Props { title: string; text: string; image: PhotoKey; href: string; index?: number; wide?: boolean; class?: string }
+const { title, text, image, href, index, wide = false, class: cls = '' } = Astro.props;
+---
+<a href={href} class:list={['group stage-3d block', cls]} aria-label={`${title} — explore service`}>
+  <article class="tilt relative overflow-hidden rounded-2xl bg-brown shadow-[var(--shadow-soft)] group-hover:shadow-[var(--shadow-lift)]" data-tilt>
+    <div class:list={['frame zoom', wide ? 'aspect-[4/5] sm:aspect-[16/11]' : 'aspect-[4/5]']}>
+      <Img photo={image} alt="" ratio={wide ? 1.4 : 0.8} sizes="(min-width:1024px) 45vw, (min-width:640px) 50vw, 100vw" widths={[420, 640, 960, 1280]} />
+    </div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brown-deep/90 via-brown-deep/25 to-transparent"></div>
+    <div class="tilt-pop-sm absolute inset-x-0 bottom-0 p-6 text-cream sm:p-8">
+      {index !== undefined && <p class="mb-3 text-[0.7rem] font-semibold tracking-[0.3em] text-ivory">{String(index + 1).padStart(2, '0')}</p>}
+      <h3 class="text-[1.75rem] text-cream sm:text-[2rem]">{title}</h3>
+      <p class="mt-2 max-w-md text-[0.95rem] leading-relaxed text-ivory">{text}</p>
+      <span class="mt-5 inline-flex items-center gap-2 text-[0.74rem] font-semibold uppercase tracking-[0.16em]">
+        Explore Service
+        <ArrowRight size={15} aria-hidden="true" class="transition-transform duration-500 group-hover:translate-x-1.5" />
+      </span>
+    </div>
+  </article>
+</a>

@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+interface Props { title: string; description: string; path: string }
+const { title, description, path } = Astro.props;
+const crumbs = [{ label: 'Home', href: '/' }, { label: title, href: path }];
+---
+<Base title={title} description={description} solidHeader breadcrumbs={crumbs}>
+  <article class="container-x max-w-3xl pb-24 pt-40">
+    <div class="text-taupe-deep"><Breadcrumbs items={crumbs} /></div>
+    <h1 class="display-lg mt-8">{title}</h1>
+    <div class="legal mt-10 space-y-5 text-ink-soft">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style is:global>
+  .legal h2 { font-size: 1.9rem; margin-top: 2.5rem; }
+  .legal ul { list-style: disc; padding-left: 1.25rem; }
+  .legal li { margin-top: 0.35rem; }
+  .legal a { color: var(--color-brown); text-decoration: underline; text-underline-offset: 3px; }
+</style>

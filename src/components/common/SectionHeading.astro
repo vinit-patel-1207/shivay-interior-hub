@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  align?: 'left' | 'center';
+  level?: 'h1' | 'h2' | 'h3';
+  size?: 'lg' | 'md';
+  class?: string;
+}
+const { eyebrow, title, text, align = 'left', level = 'h2', size = 'lg', class: cls = '' } = Astro.props;
+const H = level;
+---
+<div class:list={[align === 'center' ? 'text-center mx-auto flex flex-col items-center' : '', 'max-w-3xl', cls]}>
+  {eyebrow && <p class="eyebrow mb-5" data-reveal>{eyebrow}</p>}
+  <H class={size === 'lg' ? 'display-lg' : 'display-md'} data-split>{title}</H>
+  {text && <p class="lead mt-6" data-reveal>{text}</p>}
+</div>

@@ -1,0 +1,125 @@
+---
+import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '@/components/navigation/Header.astro';
+import Footer from '@/components/navigation/Footer.astro';
+import WhatsAppButton from '@/components/common/WhatsAppButton.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  /** Use a solid header for pages without a dark image hero. */
+  solidHeader?: boolean;
+  noindex?: boolean;
+  breadcrumbs?: { label: string; href: string }[];
+  schema?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/og-default.jpg',
+  solidHeader = false,
+  noindex = false,
+  breadcrumbs,
+  schema = [],
+} = Astro.props;
+
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = image.startsWith('http') ? image : new URL(image, site.url).href;
+
+const sameAs = Object.values(site.social).filter(Boolean);
+const hasVerifiedLocal = Boolean(site.address && site.phone);
+const orgSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': hasVerifiedLocal ? 'HomeAndConstructionBusiness' : 'Organization',
+  name: site.name,
+  url: site.url,
+  logo: new URL('/images/logo/shivay-logo.png', site.url).href,
+  description: site.description,
+  ...(sameAs.length ? { sameAs } : {}),
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.email ? { email: site.email } : {}),
+  ...(hasVerifiedLocal ? { address: { '@type': 'PostalAddress', streetAddress: site.address } } : {}),
+  ...(hasVerifiedLocal && site.hours ? { openingHours: site.hours } : {}),
+};
+const crumbSchema = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href, site.url).href,
+  })),
+};
+const schemas = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#63392C" />
+
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        function mark(first) {
+          d.classList.add('js');
+          var seen = false;
+          try { seen = sessionStorage.getItem('shivay-loaded') === '1'; sessionStorage.setItem('shivay-loaded', '1'); } catch (e) {}
+          if (seen || !first) d.classList.add('no-loader');
+        }
+        mark(true);
+        document.addEventListener('astro:after-swap', function () { mark(false); });
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main" class="sr-only-focusable fixed left-4 top-4 z-[300] rounded-full bg-brown px-5 py-3 text-sm font-semibold text-cream">Skip to content</a>
+
+    <div class="brand-loader" aria-hidden="true">
+      <img src="/images/logo/shivay-logo.png" alt="" width="900" height="367" />
+    </div>
+
+    <Header solid={solidHeader} />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+
+    <script>
+      import '@/scripts/app';
+    </script>
+  </body>
+</html>

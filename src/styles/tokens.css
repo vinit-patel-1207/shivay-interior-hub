@@ -1,0 +1,29 @@
+/* Shivay Interior Hub — design tokens (sampled from the supplied logo) */
+@theme {
+  /* Brand colours */
+  --color-taupe: #927055;       /* primary brand */
+  --color-taupe-deep: #7a5a43;  /* taupe for small text (AA on cream/white) */
+  --color-brown: #63392c;       /* secondary brand / CTAs */
+  --color-brown-deep: #4a291f;
+  --color-muted: #a69283;       /* soft accent */
+  --color-sand: #c9b7aa;        /* borders / surfaces */
+  --color-ivory: #ecdbce;       /* light background */
+  --color-cream: #fbf6f1;       /* page background (ivory-white) */
+  --color-ink: #3d2a22;         /* main text */
+  --color-ink-soft: #5c463b;    /* secondary text */
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Motion */
+  --ease-lux: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Elevation */
+  --shadow-soft: 0 24px 60px -28px rgb(61 42 34 / 0.35);
+  --shadow-lift: 0 40px 80px -36px rgb(61 42 34 / 0.5);
+
+  /* Layout */
+  --container: 85rem;
+  --breakpoint-xs: 25rem;
+}

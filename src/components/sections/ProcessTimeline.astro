@@ -1,0 +1,24 @@
+---
+const steps = [
+  { title: 'Discover', text: 'We listen first — your space, your needs, your taste and how you want to use the room.' },
+  { title: 'Design', text: 'Concepts and layouts take shape and are presented as 3D designs for your review.' },
+  { title: 'Select', text: 'Together we choose the materials, furniture, finishes and hardware.' },
+  { title: 'Execute', text: 'We coordinate the project and installation through to the finishing touches.' },
+];
+---
+<div class="relative" data-process>
+  <div class="absolute left-[1.35rem] top-0 h-full w-px bg-sand lg:left-0 lg:top-[1.35rem] lg:h-px lg:w-full" aria-hidden="true">
+    <div class="h-full w-full origin-top bg-brown lg:origin-left" data-process-line></div>
+  </div>
+  <ol class="stage-3d grid gap-10 lg:grid-cols-4 lg:gap-8" data-stagger="3d">
+    {steps.map((s, i) => (
+      <li class="relative pl-16 lg:pl-0 lg:pt-16">
+        <span class="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border border-brown bg-cream text-[0.8rem] font-semibold text-brown" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <h3 class="text-[2rem]"><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+        <p class="mt-3 max-w-xs text-ink-soft">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</div>

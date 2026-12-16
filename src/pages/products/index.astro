@@ -1,0 +1,46 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import CategoryCard from '@/components/cards/CategoryCard.astro';
+import ProductCatalogue from '@/components/galleries/ProductCatalogue.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { productCategories } from '@/data/products';
+import { photoUrl } from '@/data/images';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Products', href: '/products' }];
+---
+
+<Base
+  title="Product Catalogue"
+  description="Wooden materials, PVC materials, furniture and hardware items from Shivay Interior Hub — wholesale and retail. Enquire for price and availability on WhatsApp."
+  image={photoUrl('kitchenBar', 1200, 630)}
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    eyebrow="Product catalogue"
+    title="Materials, furniture and hardware."
+    text="Browse by category and send an enquiry on WhatsApp for prices, options and availability — wholesale and retail."
+    image="kitchenBar"
+    alt="Kitchen with wood-finish cabinetry and bar seating"
+    crumbs={crumbs}
+  />
+
+  <section class="section pb-0">
+    <div class="container-x">
+      <SectionHeading eyebrow="Categories" title="Shop by category." />
+      <div class="mt-14 grid gap-6 xs:grid-cols-2 lg:grid-cols-4 lg:gap-7" data-stagger="3d">
+        {productCategories.map((c) => <CategoryCard title={c.title} text={c.short} image={c.image} href={`/products/${c.slug}`} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalogue">
+    <div class="container-x">
+      <SectionHeading eyebrow="All products" title="Browse the catalogue." class="mb-12" />
+      <ProductCatalogue />
+    </div>
+  </section>
+
+  <ConsultationCTA title="Looking for something specific?" text="Send us your material list or requirement and we will share the available options." image="kitchenWood" whatsappMessage="Hello Shivay Interior Hub, I am looking for a specific product. Please share the available options and prices." />
+</Base>

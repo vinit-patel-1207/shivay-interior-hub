@@ -1,0 +1,59 @@
+---
+import { Rotate3d } from '@lucide/astro';
+const woods = [
+  { label: 'Walnut', color: '#6b4532' },
+  { label: 'Natural Oak', color: '#b88a5e' },
+  { label: 'Light Ash', color: '#d9c2a7' },
+];
+const fabrics = [
+  { label: 'Ivory', color: '#e9dccf' },
+  { label: 'Taupe', color: '#a08672' },
+  { label: 'Cocoa', color: '#6a4638' },
+];
+---
+<section class="section relative overflow-hidden bg-ivory/60" aria-labelledby="room3d-title">
+  <div class="container-x grid items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="eyebrow mb-5" data-reveal>3D design studio</p>
+      <h2 id="room3d-title" class="display-lg" data-split>See it in 3D before it is built.</h2>
+      <p class="lead mt-6" data-reveal>
+        Rotate the room and try different wood and fabric finishes. It is a small taste of how we help you visualise a space and compare materials before execution.
+      </p>
+
+      <div class="mt-9 space-y-6" data-reveal>
+        <fieldset>
+          <legend class="mb-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-taupe-deep">Wood finish</legend>
+          <div class="flex flex-wrap gap-2.5">
+            {woods.map((w, i) => (
+              <button type="button" class="chip gap-2.5 !pl-2.5" aria-pressed={i === 0 ? 'true' : 'false'} data-room-wood={w.color}>
+                <span class="h-6 w-6 rounded-full border border-black/10" style={`background:${w.color}`} aria-hidden="true"></span>{w.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="mb-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-taupe-deep">Upholstery</legend>
+          <div class="flex flex-wrap gap-2.5">
+            {fabrics.map((f, i) => (
+              <button type="button" class="chip gap-2.5 !pl-2.5" aria-pressed={i === 0 ? 'true' : 'false'} data-room-fabric={f.color}>
+                <span class="h-6 w-6 rounded-full border border-black/10" style={`background:${f.color}`} aria-hidden="true"></span>{f.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <div class="mt-10" data-reveal><a href="/services/3d-interior-design" class="link-line">About 3D interior design</a></div>
+    </div>
+
+    <div class="lg:col-span-8">
+      <div class="relative" data-room>
+        <div class="relative aspect-square w-full cursor-grab touch-pan-y active:cursor-grabbing sm:aspect-[4/3]" data-room-canvas role="img" aria-label="Interactive 3D model of a living room with a sofa, coffee table, sideboard and slatted wooden wall. Illustrative concept only.">
+          <p class="absolute inset-0 grid place-items-center text-sm text-taupe-deep" data-room-fallback>Loading 3D room…</p>
+        </div>
+        <p class="pointer-events-none mt-2 flex items-center justify-center gap-2 text-center text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-taupe-deep">
+          <Rotate3d size={16} aria-hidden="true" /> Drag to rotate · Illustrative 3D concept
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

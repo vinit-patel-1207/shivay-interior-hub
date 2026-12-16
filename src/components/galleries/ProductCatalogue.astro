@@ -1,0 +1,96 @@
+---
+import { Search, X, MessageCircle } from '@lucide/astro';
+import Img from '@/components/common/Img.astro';
+import { products, productCategories, getCategory, formatPrice } from '@/data/products';
+import { photoUrl } from '@/data/images';
+import { site } from '@/data/site';
+import { whatsappUrl, productEnquiry } from '@/utils/whatsapp';
+
+interface Props { initial?: string }
+const { initial = 'all' } = Astro.props;
+
+const items = products.map((p) => {
+  const cat = getCategory(p.category)!;
+  const link = `${site.url}/products/${cat.slug}#${p.id}`;
+  return { ...p, cat, wa: whatsappUrl(productEnquiry(p.name, cat.title, link)), priceText: formatPrice(p.price) };
+});
+---
+<div data-catalogue data-initial={initial}>
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <div class="no-scrollbar -mx-1 flex gap-2.5 overflow-x-auto px-1 py-1" role="group" aria-label="Filter products by category">
+      <button type="button" class="chip" aria-pressed={initial === 'all' ? 'true' : 'false'} data-filter="all">All Products</button>
+      {productCategories.map((c) => (
+        <button type="button" class="chip" aria-pressed={initial === c.slug ? 'true' : 'false'} data-filter={c.slug}>{c.title}</button>
+      ))}
+    </div>
+    <div class="relative w-full lg:max-w-xs">
+      <label for="product-search" class="sr-only">Search products</label>
+      <Search size={18} aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-taupe-deep" />
+      <input id="product-search" type="search" placeholder="Search products" autocomplete="off" class="h-12 w-full rounded-full border border-sand bg-white pl-11 pr-4 text-[0.95rem] focus:border-brown focus:outline-none focus:ring-2 focus:ring-brown/20" data-catalogue-search />
+    </div>
+  </div>
+  <p class="mt-5 text-[0.82rem] text-ink-soft" aria-live="polite" data-catalogue-status></p>
+
+  <ul class="stage-3d mt-6 grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-7" data-catalogue-list>
+    {items.map((p) => (
+      <li id={p.id} class="scroll-mt-28" data-category={p.category} data-name={`${p.name} ${p.cat.title} ${p.description}`.toLowerCase()} hidden={initial !== 'all' && initial !== p.category}>
+        <article class="tilt group flex h-full flex-col rounded-2xl border border-sand/70 bg-white p-3 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-lift)]" data-tilt>
+          <button
+            type="button"
+            class="frame zoom block aspect-[4/3] w-full rounded-xl"
+            aria-label={`View details: ${p.name}`}
+            data-product-open
+            data-name={p.name}
+            data-cat={p.cat.title}
+            data-desc={p.description}
+            data-material={p.material ?? ''}
+            data-finish={p.finish ?? ''}
+            data-price={p.priceText}
+            data-wa={p.wa}
+            data-image={photoUrl(p.image, 1200, 900, 78)}
+          >
+            <Img photo={p.image} alt={`${p.name} — representative image`} ratio={4 / 3} sizes="(min-width:1280px) 22vw, (min-width:1024px) 30vw, (min-width:400px) 46vw, 92vw" widths={[320, 480, 640, 860]} />
+          </button>
+          <div class="tilt-pop-sm flex flex-1 flex-col px-2 pb-2 pt-5">
+            <p class="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-taupe-deep">{p.cat.title}</p>
+            <h3 class="mt-1.5 text-[1.5rem]">{p.name}</h3>
+            <p class="mt-2 flex-1 text-[0.9rem] leading-relaxed text-ink-soft">{p.description}</p>
+            {(p.material || p.finish) && (
+              <p class="mt-2 text-[0.82rem] text-ink-soft">{[p.material, p.finish].filter(Boolean).join(' · ')}</p>
+            )}
+            <p class="mt-4 text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-brown">{p.priceText}</p>
+            <a href={p.wa} target="_blank" rel="noopener noreferrer" class="btn btn-outline mt-4 !min-h-11 w-full !px-4 !py-2 !text-[0.72rem]" aria-label={`Request enquiry for ${p.name} on WhatsApp (opens in a new tab)`}>
+              <MessageCircle size={15} aria-hidden="true" /><span>Request Enquiry</span>
+            </a>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-10 rounded-2xl border border-dashed border-sand p-10 text-center" hidden data-catalogue-empty>
+    <p class="font-[family-name:var(--font-display)] text-[1.8rem] text-brown">No products match your search.</p>
+    <p class="mt-2 text-ink-soft">Try a different term, or ask us directly — we may still have what you need.</p>
+    <a href={whatsappUrl('Hello Shivay Interior Hub, I am looking for a product that I could not find on your website. Please help.')} target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-6"><span>Ask on WhatsApp</span></a>
+  </div>
+</div>
+
+<dialog class="sheet" aria-labelledby="product-dialog-title" data-product-dialog>
+  <div class="relative m-4 grid max-h-[92dvh] w-[min(94vw,60rem)] overflow-y-auto rounded-2xl bg-cream md:grid-cols-2">
+    <button type="button" class="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-cream text-brown shadow-md hover:bg-brown hover:text-cream" aria-label="Close product details" data-product-close><X size={18} aria-hidden="true" /></button>
+    <div class="frame aspect-[4/3] md:aspect-auto md:min-h-[26rem]"><img src="" alt="" data-pd-image /></div>
+    <div class="flex flex-col p-7 sm:p-10">
+      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-taupe-deep" data-pd-cat></p>
+      <h2 id="product-dialog-title" class="mt-2 text-[2.4rem]" data-pd-name></h2>
+      <p class="mt-4 text-ink-soft" data-pd-desc></p>
+      <dl class="mt-6 divide-y divide-sand/70 border-y border-sand/70 text-[0.92rem]">
+        <div class="flex justify-between gap-6 py-3" data-pd-material-row><dt class="font-semibold text-brown">Material</dt><dd class="text-right" data-pd-material></dd></div>
+        <div class="flex justify-between gap-6 py-3" data-pd-finish-row><dt class="font-semibold text-brown">Finish</dt><dd class="text-right" data-pd-finish></dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt class="font-semibold text-brown">Price</dt><dd class="text-right" data-pd-price></dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt class="font-semibold text-brown">Options &amp; availability</dt><dd class="text-right">On enquiry</dd></div>
+      </dl>
+      <p class="mt-4 text-[0.8rem] text-ink-soft">Image is representative. Ask us for current options, sizes and availability.</p>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-7" data-pd-wa><MessageCircle size={16} aria-hidden="true" /><span>Request Enquiry on WhatsApp</span></a>
+    </div>
+  </div>
+</dialog>

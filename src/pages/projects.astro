@@ -1,0 +1,41 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ProjectGallery from '@/components/galleries/ProjectGallery.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { Info } from '@lucide/astro';
+import { hasDemoImagery } from '@/data/projects';
+import { photoUrl } from '@/data/images';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects' }];
+---
+
+<Base
+  title="Projects & Design Inspiration"
+  description="Living rooms, bedrooms, modular kitchens, full home interiors, offices and commercial spaces — explore the styles Shivay Interior Hub can create for you."
+  image={photoUrl('livingArch', 1200, 630)}
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    eyebrow="Portfolio"
+    title="Spaces worth coming home to."
+    text="Browse by room type to find the look and feel you have in mind, then talk to us about making it yours."
+    image="livingArch"
+    alt="Elegant double-height living room with arched windows"
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container-x">
+      {hasDemoImagery && (
+        <p class="mb-10 flex items-start gap-3 rounded-2xl border border-sand bg-ivory/50 px-5 py-4 text-[0.92rem] text-ink-soft" data-reveal>
+          <Info size={18} class="mt-0.5 shrink-0 text-brown" aria-hidden="true" />
+          <span>Images marked <strong class="text-brown">Inspiration</strong> are representative design references, not completed Shivay Interior Hub projects. Our own project photographs will be added here.</span>
+        </p>
+      )}
+      <ProjectGallery />
+    </div>
+  </section>
+
+  <ConsultationCTA title="Seen something you like?" text="Send us the look you have in mind and we will help you plan it for your space." image="bedroomSoft" />
+</Base>

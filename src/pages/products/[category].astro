@@ -1,0 +1,69 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ProductCatalogue from '@/components/galleries/ProductCatalogue.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { ArrowRight } from '@lucide/astro';
+import { productCategories, products, type ProductCategory } from '@/data/products';
+import { photoUrl } from '@/data/images';
+import { site } from '@/data/site';
+
+export function getStaticPaths() {
+  return productCategories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+interface Props { category: ProductCategory }
+const { category } = Astro.props;
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/products' },
+  { label: category.title, href: `/products/${category.slug}` },
+];
+const others = productCategories.filter((c) => c.slug !== category.slug);
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: category.title,
+  itemListElement: products
+    .filter((p) => p.category === category.slug)
+    .map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${site.url}/products/${category.slug}#${p.id}` })),
+};
+---
+
+<Base
+  title={category.title}
+  description={`${category.intro} Enquire for price and availability on WhatsApp.`}
+  image={photoUrl(category.image, 1200, 630)}
+  breadcrumbs={crumbs}
+  schema={[listSchema]}
+>
+  <PageHero eyebrow="Product category" title={category.title} text={category.intro} image={category.image} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container-x">
+      <ProductCatalogue initial={category.slug} />
+    </div>
+  </section>
+
+  <section class="section bg-white pt-0 lg:pt-0">
+    <div class="container-x border-t border-sand pt-14">
+      <h2 class="display-md" data-split>Other categories</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-3" data-stagger>
+        {others.map((c) => (
+          <li>
+            <a href={`/products/${c.slug}`} class="group flex items-center justify-between gap-4 rounded-2xl border border-sand bg-cream px-6 py-5 transition-colors duration-500 hover:border-brown">
+              <span>
+                <span class="block font-[family-name:var(--font-display)] text-[1.5rem] text-brown">{c.title}</span>
+                <span class="text-[0.9rem] text-ink-soft">{c.short}</span>
+              </span>
+              <ArrowRight size={18} aria-hidden="true" class="shrink-0 text-brown transition-transform duration-500 group-hover:translate-x-1.5" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="bg-white"><ConsultationCTA title={`Need help choosing ${category.title.toLowerCase()}?`} text="Tell us what you are building and we will suggest suitable options." image="livingWoodWall" whatsappMessage={`Hello Shivay Interior Hub, I need help choosing ${category.title}. Please share the available options and prices.`} /></div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { site } from '@/data/site';
+---
+<Legal title="Terms & Conditions" description={`Terms for using the ${site.name} website.`} path="/terms-and-conditions">
+  <!-- DRAFT: general-purpose text. Have the business review and approve before launch. -->
+  <p>By using this website you agree to the terms below.</p>
+
+  <h2>Website content</h2>
+  <p>The content on this website is provided for general information about the services and products offered by {site.name}. Some photographs are representative and shown for inspiration; they may not depict our own completed work or the exact product supplied.</p>
+
+  <h2>Products, prices and availability</h2>
+  <p>Product information, options, prices and availability are confirmed on enquiry. Nothing on this website is a binding offer or quotation. A quotation is valid only when shared with you directly by {site.name}.</p>
+
+  <h2>Services and projects</h2>
+  <p>The scope, cost and schedule of any design or turnkey project are agreed with you individually before work begins.</p>
+
+  <h2>Intellectual property</h2>
+  <p>The {site.name} name and logo belong to {site.name}. Please do not reuse them without permission.</p>
+
+  <h2>External links</h2>
+  <p>This website links to third-party services such as WhatsApp. We are not responsible for the content or practices of those services.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms? Reach us through the <a href="/contact">contact page</a>.</p>
+</Legal>

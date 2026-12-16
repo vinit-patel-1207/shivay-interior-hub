@@ -1,0 +1,61 @@
+---
+import { ArrowLeft, ArrowRight, X, Expand } from '@lucide/astro';
+import Img from '@/components/common/Img.astro';
+import { gallery, projectCategories } from '@/data/projects';
+import { photoUrl } from '@/data/images';
+---
+<div data-gallery>
+  <div class="no-scrollbar -mx-1 flex gap-2.5 overflow-x-auto px-1 py-1" role="group" aria-label="Filter by category">
+    <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+    {projectCategories.map((c) => <button type="button" class="chip" aria-pressed="false" data-filter={c}>{c}</button>)}
+  </div>
+  <p class="sr-only" aria-live="polite" data-gallery-status></p>
+
+  <ul class="masonry mt-10" data-gallery-list>
+    {gallery.map((item, i) => (
+      <li data-category={item.category}>
+        <button
+          type="button"
+          class="group relative block w-full overflow-hidden rounded-2xl text-left"
+          data-lightbox-item
+          data-full={photoUrl(item.image, 1800, undefined, 80)}
+          data-title={item.title}
+          data-caption={`${item.category}${item.actual ? '' : ' · Design inspiration'}`}
+          data-alt={item.alt}
+          aria-label={`View larger: ${item.title} (${item.category})`}
+        >
+          <div class="frame zoom" style={`aspect-ratio:${item.ratio}`} data-mask>
+            <Img photo={item.image} alt={item.alt} ratio={item.ratio} sizes="(min-width:1024px) 31vw, (min-width:640px) 47vw, 94vw" widths={[420, 640, 860, 1200]} eager={i < 3} />
+          </div>
+          <div class="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-brown-deep/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+            <div class="flex w-full items-end justify-between gap-4 p-5 text-cream">
+              <div>
+                <p class="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-ivory">{item.category}</p>
+                <p class="font-[family-name:var(--font-display)] text-[1.5rem] leading-tight">{item.title}</p>
+              </div>
+              <Expand size={18} aria-hidden="true" class="mb-1 shrink-0" />
+            </div>
+          </div>
+          {!item.actual && (
+            <span class="absolute left-3 top-3 rounded-full bg-cream/90 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-brown">Inspiration</span>
+          )}
+        </button>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<dialog class="sheet" aria-label="Image viewer" data-lightbox>
+  <div class="on-dark relative flex h-full w-full flex-col items-center justify-center p-4 text-cream sm:p-10">
+    <button type="button" class="absolute right-4 top-4 z-10 grid h-12 w-12 place-items-center rounded-full border border-cream/50 bg-brown-deep/60 hover:bg-cream hover:text-brown" aria-label="Close image viewer" data-lightbox-close><X size={20} aria-hidden="true" /></button>
+    <figure class="flex max-h-full min-h-0 w-full max-w-6xl flex-col items-center">
+      <img src="" alt="" class="max-h-[76dvh] w-auto max-w-full rounded-xl object-contain" data-lightbox-img />
+      <figcaption class="mt-4 text-center">
+        <p class="font-[family-name:var(--font-display)] text-[1.6rem] leading-tight" data-lightbox-title></p>
+        <p class="mt-1 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ivory" data-lightbox-caption></p>
+      </figcaption>
+    </figure>
+    <button type="button" class="absolute left-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-cream/50 bg-brown-deep/60 hover:bg-cream hover:text-brown sm:left-6" aria-label="Previous image" data-lightbox-prev><ArrowLeft size={20} aria-hidden="true" /></button>
+    <button type="button" class="absolute right-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-cream/50 bg-brown-deep/60 hover:bg-cream hover:text-brown sm:right-6" aria-label="Next image" data-lightbox-next><ArrowRight size={20} aria-hidden="true" /></button>
+  </div>
+</dialog>

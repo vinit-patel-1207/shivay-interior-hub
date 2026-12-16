@@ -1,0 +1,147 @@
+---
+import Base from '@/layouts/Base.astro';
+import Img from '@/components/common/Img.astro';
+import Button from '@/components/common/Button.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ProcessTimeline from '@/components/sections/ProcessTimeline.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { ArrowRight } from '@lucide/astro';
+import { services } from '@/data/services';
+import { productCategories } from '@/data/products';
+import { photoUrl } from '@/data/images';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }];
+
+const philosophy = [
+  { title: 'Design with purpose', text: 'A beautiful room also has to work. We plan for storage, movement, light and daily routines before we think about decoration.' },
+  { title: 'Honest materials', text: 'We help you understand what each material is good at, so the choice suits both the look you want and the way the space is used.' },
+  { title: 'Warm, timeless character', text: 'Natural tones, wood textures and considered detailing create interiors that feel welcoming today and for years to come.' },
+];
+
+const reasons = [
+  'Design, materials, furniture and hardware from one place',
+  'Solutions customised to your space and requirement',
+  'Wooden and PVC options for different applications',
+  'Wholesale and retail supply',
+  '3D visualisation before execution',
+  'A single team to coordinate your project',
+];
+---
+
+<Base
+  title="About Us"
+  description="Shivay Interior Hub brings interior design, turnkey execution, customised furniture, wooden and PVC materials, and hardware together under one roof."
+  image={photoUrl('livingBeige', 1200, 630)}
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    eyebrow="About Shivay Interior Hub"
+    title="Interiors, materials and craftsmanship under one roof."
+    text="A complete interior solutions brand — for people designing a home, fitting out a workplace or sourcing the right materials."
+    image="livingBeige"
+    alt="Bright living room with a neutral sofa and layered textures"
+    crumbs={crumbs}
+  />
+
+  <!-- Brand introduction -->
+  <section class="section">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <div class="frame aspect-[4/5] rounded-2xl" data-mask>
+          <Img photo="console" alt="Console table with round mirror and warm decor" ratio={0.8} sizes="(min-width:1024px) 46vw, 92vw" class="scale-[1.18]" data-parallax />
+        </div>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8">
+        <p class="eyebrow mb-5" data-reveal>Who we are</p>
+        <h2 class="display-lg" data-split>A hub for complete interior solutions.</h2>
+        <div class="mt-6 space-y-5 text-ink-soft" data-reveal>
+          <p>Shivay Interior Hub is an interior design and materials brand. We design spaces, execute turnkey projects, make customised furniture, and supply wooden materials, PVC materials and hardware — to both wholesale and retail customers.</p>
+          <p>Bringing these together means fewer hand-offs for you. The people who help you plan a room are the same people who understand the boards, finishes and fittings that will go into it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design philosophy -->
+  <section class="section bg-white">
+    <div class="container-x">
+      <SectionHeading eyebrow="Design philosophy" title="Elegant to look at. Easy to live with." />
+      <ul class="stage-3d mt-14 grid gap-8 md:grid-cols-3" data-stagger="3d">
+        {philosophy.map((p, i) => (
+          <li class="rounded-2xl border border-sand/70 bg-cream p-8 lg:p-10">
+            <p class="font-[family-name:var(--font-display)] text-[2.6rem] italic leading-none text-taupe" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="mt-6 text-[1.8rem]">{p.title}</h3>
+            <p class="mt-3 text-ink-soft">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="section bg-ivory/60">
+    <div class="container-x">
+      <SectionHeading eyebrow="Our approach" title="A clear path from first conversation to finished space." text="Every requirement is different, but the way we work stays consistent." />
+      <div class="mt-16"><ProcessTimeline /></div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="section">
+    <div class="container-x grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow="Service capabilities" title="What we do." text="Five connected services that cover an interior from concept to the last handle." />
+        <div class="mt-9" data-reveal><Button href="/services" variant="outline">All Services</Button></div>
+      </div>
+      <ul class="lg:col-span-6 lg:col-start-7" data-stagger>
+        {services.map((s) => (
+          <li class="border-t border-sand last:border-b">
+            <a href={`/services/${s.slug}`} class="group flex items-center justify-between gap-6 py-7">
+              <div>
+                <h3 class="text-[1.8rem] transition-transform duration-500 group-hover:translate-x-2">{s.title}</h3>
+                <p class="mt-1 max-w-lg text-[0.95rem] text-ink-soft">{s.short}</p>
+              </div>
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brown text-brown transition-colors duration-500 group-hover:bg-brown group-hover:text-cream" aria-hidden="true"><ArrowRight size={18} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Materials & product expertise -->
+  <section class="section bg-white">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow="Materials & products" title="We know what goes into a good interior." text="Because we supply materials as well as design with them, we can guide you on what suits each application — and show you the options side by side." />
+        <ul class="mt-8 grid grid-cols-2 gap-3" data-reveal>
+          {productCategories.map((c) => (
+            <li><a href={`/products/${c.slug}`} class="chip w-full justify-center !whitespace-normal text-center">{c.title}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-4 lg:col-span-6 lg:col-start-7 lg:gap-6">
+        <div class="frame aspect-[3/4] rounded-2xl" data-mask><Img photo="woodTexture" alt="Dark wood grain texture" ratio={0.75} sizes="(min-width:1024px) 24vw, 46vw" widths={[320, 480, 720]} /></div>
+        <div class="frame mt-12 aspect-[3/4] rounded-2xl" data-mask><Img photo="kitchenRange" alt="Kitchen cabinetry with metal handles" ratio={0.75} sizes="(min-width:1024px) 24vw, 46vw" widths={[320, 480, 720]} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why customers can choose us -->
+  <section class="section">
+    <div class="container-x">
+      <SectionHeading eyebrow="Why choose us" title="Reasons customers come to Shivay Interior Hub." align="center" />
+      <ul class="mx-auto mt-14 grid max-w-5xl gap-x-12 sm:grid-cols-2" data-stagger>
+        {reasons.map((r) => (
+          <li class="flex items-start gap-4 border-t border-sand py-6">
+            <span class="mt-2.5 h-px w-8 shrink-0 bg-brown" aria-hidden="true"></span>
+            <span class="font-[family-name:var(--font-display)] text-[1.45rem] leading-snug text-brown">{r}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ConsultationCTA image="livingArch" />
+</Base>

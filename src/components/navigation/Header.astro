@@ -1,0 +1,96 @@
+---
+import { ChevronDown, Menu, X, ArrowRight } from '@lucide/astro';
+import Logo from '@/components/common/Logo.astro';
+import { mainNav } from '@/data/site';
+import { services } from '@/data/services';
+import { productCategories } from '@/data/products';
+
+interface Props { solid?: boolean }
+const { solid = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+
+const menus = {
+  services: [{ label: 'All Services', href: '/services' }, ...services.map((s) => ({ label: s.title, href: `/services/${s.slug}` }))],
+  products: [{ label: 'Product Catalogue', href: '/products' }, ...productCategories.map((c) => ({ label: c.title, href: `/products/${c.slug}` }))],
+};
+---
+
+<header class="site-header" data-header data-solid={solid ? 'true' : 'false'}>
+  <div class="container-x flex h-[4.75rem] items-center justify-between gap-6 lg:h-24">
+    <a href="/" class="relative block shrink-0" aria-label="Shivay Interior Hub — home">
+      <Logo variant="both" class="h-11 w-auto lg:h-14" eager />
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-6 xl:gap-10">
+        {mainNav.map((item) => (
+          item.menu ? (
+            <li class="dropdown" data-dropdown>
+              <div class="flex items-center gap-1">
+                <a href={item.href} aria-current={path === item.href ? 'page' : undefined} class:list={['nav-link', isActive(item.href) && 'is-active']}>{item.label}</a>
+                <button type="button" class="grid h-8 w-6 place-items-center" aria-expanded="false" aria-controls={`menu-${item.menu}`} aria-label={`Show ${item.label} menu`} data-dropdown-toggle>
+                  <ChevronDown size={14} aria-hidden="true" />
+                </button>
+              </div>
+              <div class="dropdown-panel" id={`menu-${item.menu}`}>
+                <ul>
+                  {menus[item.menu].map((link) => (
+                    <li><a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="nav-link">{item.label}</a>
+            </li>
+          )
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/contact" class="btn header-cta hidden !min-h-11 whitespace-nowrap !px-5 !py-2 sm:inline-flex">
+        <span>Book a Consultation</span>
+      </a>
+      <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-current lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
+        <Menu size={20} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav on-dark" role="dialog" aria-modal="true" aria-label="Site menu" inert data-mobile-nav>
+  <div class="container-x flex min-h-full flex-col pb-10">
+    <div class="flex h-[4.75rem] items-center justify-between">
+      <a href="/" aria-label="Shivay Interior Hub — home"><Logo variant="light" class="h-11 w-auto" /></a>
+      <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-cream/60" aria-label="Close menu" data-menu-close>
+        <X size={20} aria-hidden="true" />
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="mt-6 flex-1">
+      <ul class="divide-y divide-cream/15">
+        {mainNav.map((item, i) => (
+          <li class="m-item py-4" style={`--i:${i}`}>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} class="flex items-center justify-between font-[family-name:var(--font-display)] text-[2rem] leading-tight text-cream aria-[current=page]:italic aria-[current=page]:text-ivory">
+              {item.label}
+              <ArrowRight size={20} aria-hidden="true" class="opacity-60" />
+            </a>
+            {item.menu && (
+              <ul class="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 xs:grid-cols-2">
+                {menus[item.menu].slice(1).map((link) => (
+                  <li><a href={link.href} class="block py-2 text-sm text-ivory/90 hover:text-cream">{link.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="m-item mt-8" style="--i:7">
+      <a href="/contact" class="btn btn-light w-full"><span>Book a Consultation</span><ArrowRight size={16} aria-hidden="true" /></a>
+    </div>
+  </div>
+</div>

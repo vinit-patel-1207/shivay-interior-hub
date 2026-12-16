@@ -1,0 +1,16 @@
+---
+import { ArrowRight } from '@lucide/astro';
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'light' | 'outline' | 'ghost-light';
+  arrow?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', arrow = true, class: cls = '', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} class:list={['btn', `btn-${variant}`, cls]} {...rest}>
+  <span><slot /></span>
+  {arrow && <ArrowRight size={16} aria-hidden="true" />}
+</Tag>

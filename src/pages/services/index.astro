@@ -1,0 +1,63 @@
+---
+import Base from '@/layouts/Base.astro';
+import Img from '@/components/common/Img.astro';
+import Button from '@/components/common/Button.astro';
+import SectionHeading from '@/components/common/SectionHeading.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ProcessTimeline from '@/components/sections/ProcessTimeline.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { services } from '@/data/services';
+import { photoUrl } from '@/data/images';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }];
+---
+
+<Base
+  title="Interior Design Services"
+  description="3D interior design, turnkey projects, customised furniture, wooden and PVC solutions, and hardware materials from Shivay Interior Hub."
+  image={photoUrl('livingStair', 1200, 630)}
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    eyebrow="Our services"
+    title="Complete interior solutions, start to finish."
+    text="Choose a single service or let us handle the whole interior — design, materials, furniture, hardware and execution."
+    image="livingStair"
+    alt="Open-plan home interior with staircase and double-height living room"
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container-x space-y-24 lg:space-y-36">
+      {services.map((s, i) => (
+        <article class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <a href={`/services/${s.slug}`} class:list={['group stage-3d block lg:col-span-7', i % 2 === 1 && 'lg:order-2']} tabindex="-1" aria-hidden="true">
+            <div class="tilt overflow-hidden rounded-2xl shadow-[var(--shadow-soft)]" data-tilt>
+              <div class="frame zoom aspect-[3/2]" data-mask>
+                <Img photo={s.heroImage} alt="" ratio={1.5} sizes="(min-width:1024px) 56vw, 92vw" />
+              </div>
+            </div>
+          </a>
+          <div class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-1']}>
+            <p class="font-[family-name:var(--font-display)] text-[1.5rem] italic text-taupe" data-reveal aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</p>
+            <h2 class="display-lg mt-3" data-split>{s.title}</h2>
+            <p class="lead mt-5" data-reveal>{s.short}</p>
+            <ul class="mt-6 flex flex-wrap gap-2" data-reveal>
+              {s.benefits.map((b) => <li class="rounded-full border border-sand px-4 py-1.5 text-[0.78rem] font-semibold text-brown">{b.title}</li>)}
+            </ul>
+            <div class="mt-9" data-reveal><Button href={`/services/${s.slug}`} variant="primary" aria-label={`Explore ${s.title}`}>Explore Service</Button></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-ivory/60">
+    <div class="container-x">
+      <SectionHeading eyebrow="How we work" title="One process across every service." />
+      <div class="mt-16"><ProcessTimeline /></div>
+    </div>
+  </section>
+
+  <div class="pt-[clamp(4.5rem,10vw,9rem)]"><ConsultationCTA /></div>
+</Base>

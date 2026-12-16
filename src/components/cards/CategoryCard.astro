@@ -1,0 +1,23 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import Img from '@/components/common/Img.astro';
+import type { PhotoKey } from '@/data/images';
+interface Props { title: string; text: string; image: PhotoKey; href: string; cta?: string }
+const { title, text, image, href, cta = 'Explore Products' } = Astro.props;
+---
+<a href={href} class="group stage-3d block" aria-label={`${title} — ${cta.toLowerCase()}`}>
+  <article class="tilt h-full rounded-2xl border border-sand/70 bg-white p-3 shadow-[var(--shadow-soft)] group-hover:shadow-[var(--shadow-lift)]" data-tilt>
+    <div class="frame zoom aspect-[4/5] rounded-xl">
+      <Img photo={image} alt="" ratio={0.8} sizes="(min-width:1024px) 23vw, (min-width:640px) 46vw, 92vw" widths={[360, 540, 720, 960]} />
+    </div>
+    <div class="tilt-pop-sm flex items-end justify-between gap-4 px-3 pb-3 pt-5">
+      <div>
+        <h3 class="text-[1.6rem]">{title}</h3>
+        <p class="mt-1 text-[0.92rem] leading-snug text-ink-soft">{text}</p>
+      </div>
+      <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brown text-brown transition-colors duration-500 group-hover:bg-brown group-hover:text-cream" aria-hidden="true">
+        <ArrowUpRight size={18} />
+      </span>
+    </div>
+  </article>
+</a>

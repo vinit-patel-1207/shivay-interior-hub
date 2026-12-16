@@ -1,0 +1,17 @@
+---
+interface Props { variant?: 'dark' | 'light' | 'both'; class?: string; eager?: boolean }
+const { variant = 'dark', class: cls = '', eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+{(variant === 'dark' || variant === 'both') && (
+  <picture class={variant === 'both' ? 'logo-dark' : undefined}>
+    <source srcset="/images/logo/shivay-logo.webp" type="image/webp" />
+    <img src="/images/logo/shivay-logo.png" alt="Shivay Interior Hub" width="900" height="367" class={cls} loading={loading} decoding="async" />
+  </picture>
+)}
+{(variant === 'light' || variant === 'both') && (
+  <picture class={variant === 'both' ? 'logo-light' : undefined}>
+    <source srcset="/images/logo/shivay-logo-light.webp" type="image/webp" />
+    <img src="/images/logo/shivay-logo-light.png" alt="Shivay Interior Hub" width="900" height="367" class={cls} loading={loading} decoding="async" />
+  </picture>
+)}

@@ -1,0 +1,25 @@
+---
+import Base from '@/layouts/Base.astro';
+import Button from '@/components/common/Button.astro';
+import Img from '@/components/common/Img.astro';
+---
+
+<Base title="Page Not Found" description="The page you are looking for could not be found." solidHeader noindex>
+  <section class="container-x grid min-h-[100svh] items-center gap-12 pb-20 pt-36 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow" data-reveal>Error 404</p>
+      <h1 class="display-xl mt-6" data-split>This room doesn’t exist — yet.</h1>
+      <p class="lead mt-6" data-reveal>The page you are looking for may have moved or the link may be incorrect. Let us show you the way back.</p>
+      <div class="mt-9 flex flex-wrap gap-4" data-reveal>
+        <Button href="/">Back to Home</Button>
+        <Button href="/services" variant="outline">View Services</Button>
+        <Button href="/products" variant="outline">Browse Products</Button>
+      </div>
+    </div>
+    <div class="stage-3d">
+      <div class="frame aspect-[4/3] rounded-2xl shadow-[var(--shadow-lift)]" data-reveal="3d">
+        <Img photo="wallMinimal" alt="An empty, minimal white wall with a small clock" ratio={4 / 3} sizes="(min-width:1024px) 46vw, 92vw" eager />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import { ChevronRight } from '@lucide/astro';
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class="text-[0.72rem] font-semibold uppercase tracking-[0.16em]">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {items.map((item, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <ChevronRight size={12} aria-hidden="true" class="opacity-60" />}
+        {item.href && i < items.length - 1
+          ? <a href={item.href} class="opacity-80 hover:opacity-100 underline-offset-4 hover:underline">{item.label}</a>
+          : <span aria-current="page">{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

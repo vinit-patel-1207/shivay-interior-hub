@@ -1,0 +1,32 @@
+---
+import Img from '@/components/common/Img.astro';
+import Button from '@/components/common/Button.astro';
+import type { PhotoKey } from '@/data/images';
+import { whatsappUrl, defaultEnquiry } from '@/utils/whatsapp';
+interface Props { title?: string; text?: string; image?: PhotoKey; whatsappMessage?: string }
+const {
+  title = 'Let’s Create Beautiful Spaces Together.',
+  text = 'Tell us about your space, your requirement or the material you are looking for. We will take it from there.',
+  image = 'livingBeige',
+  whatsappMessage = defaultEnquiry,
+} = Astro.props;
+---
+<section class="container-x pb-[clamp(4.5rem,10vw,9rem)]">
+  <div class="stage-3d">
+    <div class="on-dark relative overflow-hidden rounded-[1.75rem] bg-brown text-cream" data-reveal="3d">
+      <div class="absolute inset-0 overflow-hidden">
+        <Img photo={image} alt="" ratio={2.2} sizes="100vw" class="h-full w-full scale-[1.2] object-cover" data-parallax />
+        <div class="absolute inset-0 bg-gradient-to-r from-brown-deep/90 via-brown-deep/65 to-brown-deep/25"></div>
+      </div>
+      <div class="relative px-6 py-16 sm:px-12 sm:py-24 lg:px-20 lg:py-32">
+        <p class="eyebrow">Book a consultation</p>
+        <h2 class="display-lg mt-5 max-w-[14ch] text-cream">{title}</h2>
+        <p class="mt-6 max-w-md text-ivory">{text}</p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <Button href="/contact" variant="light">Book a Consultation</Button>
+          <Button href={whatsappUrl(whatsappMessage)} variant="ghost-light" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

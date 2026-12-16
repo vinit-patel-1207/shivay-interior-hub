@@ -1,0 +1,28 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { site } from '@/data/site';
+---
+<Legal title="Privacy Policy" description={`How ${site.name} handles the information you share through this website.`} path="/privacy-policy">
+  <!-- DRAFT: general-purpose text. Have the business review and approve before launch. -->
+  <p>This page explains how {site.name} handles information you share with us through this website.</p>
+
+  <h2>Information you share</h2>
+  <p>When you use the consultation form or contact us on WhatsApp, you may share your name, phone number, email address and details about your requirement. We only receive what you choose to send.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To respond to your enquiry and discuss your requirement.</li>
+    <li>To share information about products, services, prices and availability that you asked for.</li>
+    <li>To follow up on a consultation or project you have requested.</li>
+  </ul>
+  <p>We do not sell your personal information.</p>
+
+  <h2>Third-party services</h2>
+  <p>Enquiries sent through WhatsApp are handled by WhatsApp under its own privacy policy. Photographs on this website may be loaded from an external image service, which can receive standard technical information such as your IP address when images load.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us to update or delete the details you have shared with us at any time by contacting us through the <a href="/contact">contact page</a>.</p>
+
+  <h2>Changes</h2>
+  <p>We may update this page from time to time. The latest version will always be available here.</p>
+</Legal>
