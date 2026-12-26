@@ -1,15 +1,22 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+/**
+ * Core page behaviour. Kept small: the animation library (motion.ts) and the 3D
+ * room (room3d.ts) are only downloaded when a visitor starts using the page.
+ */
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const EASE = 'power3.out';
+const EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
-let page = new AbortController();
-let disposers: Array<() => void> = [];
-let firstLoad = true;
+let motion: typeof import('./motion') | undefined;
+
+/** Small fade/rise used when filtering lists. */
+function fadeIn(el: Element, y: number, duration: number, delay = 0) {
+  if (reduceMotion()) return;
+  el.animate(
+    [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }],
+    { duration, delay, easing: EASE, fill: 'backwards' },
+  );
+}
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
@@ -65,152 +72,6 @@ function initMobileNav(signal: AbortSignal) {
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }, { signal });
-  disposers.push(() => { document.documentElement.style.overflow = ''; });
-}
-
-/* ------------------------------------------------------------------ */
-/* Motion                                                              */
-/* ------------------------------------------------------------------ */
-function splitWords(el: HTMLElement): HTMLElement[] {
-  if (el.dataset.splitDone) return $$('.split-word > span', el);
-  const text = el.textContent?.trim() ?? '';
-  el.setAttribute('aria-label', text);
-  el.textContent = '';
-  const inners: HTMLElement[] = [];
-  text.split(/\s+/).forEach((word, i, arr) => {
-    const outer = document.createElement('span');
-    outer.className = 'split-word';
-    outer.setAttribute('aria-hidden', 'true');
-    const inner = document.createElement('span');
-    inner.textContent = word;
-    outer.appendChild(inner);
-    el.appendChild(outer);
-    if (i < arr.length - 1) el.appendChild(document.createTextNode(' '));
-    inners.push(inner);
-  });
-  el.dataset.splitDone = '1';
-  return inners;
-}
-
-function showEverything() {
-  gsap.set('[data-reveal], [data-stagger] > *, [data-hero-item]', { opacity: 1, clearProps: 'transform' });
-  gsap.set('[data-mask]', { clipPath: 'none' });
-  gsap.set('[data-split]', { visibility: 'visible' });
-}
-
-function initMotion(signal: AbortSignal) {
-  if (reduceMotion()) { showEverything(); return; }
-  const mobile = window.innerWidth < 768;
-  const loaderDelay = firstLoad && !document.documentElement.classList.contains('no-loader') ? 0.95 : 0.1;
-
-  /* Hero entrance */
-  const hero = $('[data-hero]');
-  if (hero) {
-    const img = $('[data-hero-img]', hero);
-    const title = $('[data-hero-title]', hero);
-    const items = $$('[data-hero-item]', hero);
-    const tl = gsap.timeline({ delay: loaderDelay, defaults: { ease: EASE } });
-    if (img) tl.fromTo(img, { scale: 1.32 }, { scale: 1.1, duration: 2.2, ease: 'power2.out' }, 0);
-    if (title) {
-      const words = splitWords(title);
-      gsap.set(title, { visibility: 'visible' });
-      tl.fromTo(words, { yPercent: 115, rotate: 3 }, { yPercent: 0, rotate: 0, duration: 1.15, stagger: 0.07 }, 0.15);
-    }
-    tl.fromTo(items, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.95, stagger: 0.12 }, 0.45);
-
-    const floats = $$('[data-hero-float]', hero);
-    if (floats.length) {
-      tl.fromTo(floats, { opacity: 0, y: 60, rotateX: -25, rotateY: 18 }, { opacity: 1, y: 0, rotateX: 0, rotateY: 0, duration: 1.4, stagger: 0.16 }, 0.7);
-    }
-
-    /* Scroll: hero frame eases back in 3D and the image drifts */
-    const frame = $('[data-hero-frame]', hero);
-    if (frame && img) {
-      gsap.to(img, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      if (hero.hasAttribute('data-hero-3d') && !mobile) {
-        gsap.to(frame, {
-          scale: 0.94, rotateX: 5, borderRadius: 28, transformPerspective: 1600, transformOrigin: '50% 100%', ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-        });
-      }
-    }
-
-    /* Pointer parallax on floating hero layers */
-    if (finePointer() && floats.length) {
-      hero.addEventListener('pointermove', (e) => {
-        if (tl.isActive()) return;
-        const r = hero.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        floats.forEach((el) => {
-          const depth = Number(el.dataset.heroFloat || 1);
-          gsap.to(el, { x: px * -34 * depth, y: py * -26 * depth, rotateX: py * -10, rotateY: px * 14, duration: 0.9, ease: 'power3.out', overwrite: 'auto' });
-        });
-      }, { signal });
-    }
-  }
-
-  /* Headings: word-by-word rise */
-  $$('[data-split]').forEach((el) => {
-    if (el.hasAttribute('data-hero-title')) return;
-    const words = splitWords(el);
-    gsap.set(el, { visibility: 'visible' });
-    gsap.fromTo(words, { yPercent: 115 }, {
-      yPercent: 0, duration: 1.05, ease: EASE, stagger: 0.05,
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-    });
-  });
-
-  /* Generic reveals (flat + 3D) */
-  $$('[data-reveal]').forEach((el) => {
-    const is3d = el.dataset.reveal === '3d' && !mobile;
-    gsap.fromTo(el,
-      is3d ? { opacity: 0, y: 80, rotateX: -22, scale: 0.94, transformPerspective: 1400, transformOrigin: '50% 100%' } : { opacity: 0, y: 36 },
-      { opacity: 1, y: 0, rotateX: 0, scale: 1, duration: is3d ? 1.4 : 1, ease: EASE, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-  });
-
-  /* Staggered groups */
-  $$('[data-stagger]').forEach((group) => {
-    const is3d = group.dataset.stagger === '3d' && !mobile;
-    const kids = Array.from(group.children) as HTMLElement[];
-    gsap.fromTo(kids,
-      is3d ? { opacity: 0, y: 70, rotateX: -28, rotateY: 8, transformPerspective: 1200, transformOrigin: '50% 100%' } : { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, rotateX: 0, rotateY: 0, duration: is3d ? 1.25 : 0.95, ease: EASE, stagger: mobile ? 0.08 : 0.12,
-        clearProps: 'transform',
-        scrollTrigger: { trigger: group, start: 'top 85%', once: true } });
-  });
-
-  /* Image mask reveals */
-  $$('[data-mask]').forEach((el) => {
-    const img = $('img', el);
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-    tl.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power3.inOut' });
-    if (img && !img.hasAttribute('data-parallax')) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.7, ease: EASE, clearProps: 'transform' }, 0);
-  });
-
-  /* Parallax images (lighter on mobile) */
-  $$('[data-parallax]').forEach((el) => {
-    const amount = mobile ? 4 : 8;
-    gsap.fromTo(el, { yPercent: -amount }, {
-      yPercent: amount, ease: 'none',
-      scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: true },
-    });
-  });
-
-  /* Process timeline line */
-  $$('[data-process]').forEach((wrap) => {
-    const line = $('[data-process-line]', wrap);
-    if (!line) return;
-    const horizontal = window.innerWidth >= 1024;
-    gsap.fromTo(line, horizontal ? { scaleX: 0 } : { scaleY: 0 }, {
-      scaleX: 1, scaleY: 1, ease: 'none',
-      scrollTrigger: { trigger: wrap, start: 'top 80%', end: horizontal ? 'top 35%' : 'bottom 60%', scrub: 0.6 },
-    });
-  });
-
-  const refresh = () => ScrollTrigger.refresh();
-  window.addEventListener('load', refresh, { once: true, signal });
-  document.fonts?.ready.then(refresh).catch(() => {});
 }
 
 /* ------------------------------------------------------------------ */
@@ -278,7 +139,11 @@ function initCoverflow(signal: AbortSignal) {
     const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     track.addEventListener('scroll', request, { passive: true, signal });
     window.addEventListener('resize', request, { signal });
-    update();
+    // First layout pass only once the carousel is close to view.
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); request(); }
+    }, { rootMargin: '400px' });
+    io.observe(track);
 
     const step = (dir: number) => {
       const card = cards.find((c) => !c.hidden);
@@ -319,16 +184,12 @@ function initGallery(signal: AbortSignal) {
       li.hidden = value !== 'all' && li.dataset.category !== value;
       if (!li.hidden) {
         count++;
-        if (!reduceMotion()) gsap.fromTo(li, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE, delay: Math.min(count, 8) * 0.04 });
+        fadeIn(li, 24, 600, Math.min(count, 8) * 40);
       }
     });
-    const masks = $$('[data-mask]', root);
-    const maskImgs = $$('[data-mask] img', root);
-    gsap.killTweensOf([...masks, ...maskImgs]);
-    gsap.set(masks, { clipPath: 'none' });
-    gsap.set(maskImgs, { clearProps: 'transform' });
+    motion?.clearMasks(root);
     if (status) status.textContent = `${count} image${count === 1 ? '' : 's'} shown`;
-    ScrollTrigger.refresh();
+    motion?.refresh();
   }, signal);
 
   const show = (index: number) => {
@@ -344,7 +205,7 @@ function initGallery(signal: AbortSignal) {
     };
     swap();
     if (dialog.open && !reduceMotion()) {
-      gsap.fromTo(img, { opacity: 0, scale: 0.98 }, { opacity: 1, scale: 1, duration: 0.5, ease: EASE, overwrite: true });
+      img.animate([{ opacity: 0, transform: 'scale(0.98)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE });
     }
   };
 
@@ -387,12 +248,12 @@ function initCatalogue(signal: AbortSignal) {
       li.hidden = !match;
       if (match) {
         count++;
-        if (animate && !reduceMotion()) gsap.fromTo(li, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: EASE, delay: Math.min(count, 10) * 0.035 });
+        if (animate) fadeIn(li, 22, 550, Math.min(count, 10) * 35);
       }
     });
     if (status) status.textContent = `${count} product${count === 1 ? '' : 's'}`;
     if (empty) empty.hidden = count > 0;
-    ScrollTrigger.refresh();
+    motion?.refresh();
   };
   bindChips(root, (value) => { category = value; apply(); }, signal);
   search?.addEventListener('input', () => apply(), { signal });
@@ -515,15 +376,12 @@ function initContactForm(signal: AbortSignal) {
 function initRoom(signal: AbortSignal) {
   const el = $('[data-room]');
   if (!el) return;
-  let dispose: (() => void) | undefined;
-  let cancelled = false;
   const io = new IntersectionObserver(async (entries) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     io.disconnect();
     try {
       const { mountRoom } = await import('./room3d');
-      if (cancelled) return;
-      dispose = mountRoom(el, { reduceMotion: reduceMotion(), signal });
+      mountRoom(el, { reduceMotion: reduceMotion(), signal });
     } catch (err) {
       const fb = $('[data-room-fallback]', el);
       if (fb) fb.textContent = '3D preview is not available on this device.';
@@ -531,34 +389,34 @@ function initRoom(signal: AbortSignal) {
     }
   }, { rootMargin: '300px' });
   io.observe(el);
-  disposers.push(() => { cancelled = true; io.disconnect(); dispose?.(); });
 }
 
 /* ------------------------------------------------------------------ */
-/* Lifecycle (works with Astro view transitions)                       */
+/* Scroll motion (loaded on the visitor's first interaction)           */
 /* ------------------------------------------------------------------ */
-function init() {
-  page = new AbortController();
-  const { signal } = page;
-  initHeader(signal);
-  initMobileNav(signal);
-  try { initMotion(signal); } catch (err) { console.error(err); showEverything(); }
-  initTilt(signal);
-  initCoverflow(signal);
-  initGallery(signal);
-  initCatalogue(signal);
-  initContactForm(signal);
-  initRoom(signal);
-  firstLoad = false;
+function initMotionOnDemand() {
+  if (reduceMotion()) return;
+  const events = ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown'] as const;
+  const start = async () => {
+    events.forEach((e) => window.removeEventListener(e, start));
+    try {
+      motion = await import('./motion');
+      motion.initMotion();
+    } catch (err) {
+      // Content is visible without motion, so there is nothing to recover.
+      console.warn('Motion unavailable', err);
+    }
+  };
+  events.forEach((e) => window.addEventListener(e, start, { passive: true }));
 }
 
-function teardown() {
-  page.abort();
-  disposers.forEach((fn) => fn());
-  disposers = [];
-  ScrollTrigger.getAll().forEach((t) => t.kill());
-  gsap.globalTimeline.getChildren(true, true, true).forEach((t) => t.kill());
-}
-
-document.addEventListener('astro:page-load', init);
-document.addEventListener('astro:before-swap', teardown);
+const { signal } = new AbortController();
+initHeader(signal);
+initMobileNav(signal);
+initMotionOnDemand();
+initTilt(signal);
+initCoverflow(signal);
+initGallery(signal);
+initCatalogue(signal);
+initContactForm(signal);
+initRoom(signal);

@@ -32,8 +32,8 @@ const listSchema = {
 ---
 
 <Base
-  title={category.title}
-  description={`${category.intro} Enquire for price and availability on WhatsApp.`}
+  title={`${category.title} in Ahmedabad`}
+  description={`${category.intro} Shivay Interior Hub, Vastral, Ahmedabad.`}
   image={photoUrl(category.image, 1200, 630)}
   breadcrumbs={crumbs}
   schema={[listSchema]}
@@ -42,6 +42,7 @@ const listSchema = {
 
   <section class="section">
     <div class="container-x">
+      <h2 class="sr-only">{category.title} range</h2>
       <ProductCatalogue initial={category.slug} />
     </div>
   </section>

@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Img from '@/components/common/Img.astro';
+import HeroImg from '@/components/common/HeroImg.astro';
 import Button from '@/components/common/Button.astro';
 import SectionHeading from '@/components/common/SectionHeading.astro';
 import ServiceCard from '@/components/cards/ServiceCard.astro';
@@ -13,7 +14,17 @@ import { ArrowRight, ArrowDown } from '@lucide/astro';
 import { homeServiceCards } from '@/data/services';
 import { productCategories } from '@/data/products';
 import { photoUrl } from '@/data/images';
-import { consultHref } from '@/data/site';
+import { site, consultHref } from '@/data/site';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  url: `${site.url}/`,
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${site.url}/#business` },
+};
 
 const highlights = [
   { title: 'Thoughtful Design', text: 'Spaces planned around how you actually live and work.' },
@@ -37,21 +48,22 @@ const wide = [true, true, false, false, false, true, true];
 ---
 
 <Base
-  title="Shivay Interior Hub — Interior Design, Furniture & Materials"
-  description="3D interior design, turnkey projects, customised furniture, wooden and PVC materials, and hardware — complete interior solutions from Shivay Interior Hub."
+  title="Interior Designer in Vastral, Ahmedabad | Shivay Interior Hub"
+  description="Interior designer in Vastral, Ahmedabad. 3D interior design, turnkey projects, custom furniture, wooden and PVC materials and hardware. Call +91 63532 82177."
+  schema={[websiteSchema]}
   image={photoUrl('heroLiving', 1200, 630)}
 >
   <!-- A. Hero -->
   <section class="on-dark stage-3d relative flex min-h-[100svh] items-end overflow-hidden bg-brown-deep text-cream" data-hero data-hero-3d>
     <div class="absolute inset-0 overflow-hidden" data-hero-frame>
-      <Img photo="heroLiving" alt="Warm, elegant living room with a low sofa and natural light" eager ratio={1.6} sizes="100vw" class="h-full w-full scale-110 object-cover" data-hero-img />
+      <HeroImg photo="heroLiving" alt="Warm, elegant living room with a low sofa and natural light" />
       <div class="absolute inset-0 bg-gradient-to-t from-brown-deep/90 via-brown-deep/40 to-brown-deep/45"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-brown-deep/55 via-transparent to-transparent"></div>
     </div>
 
     <div class="container-x relative grid items-end gap-10 pb-16 pt-36 lg:grid-cols-12 lg:pb-20">
       <div class="lg:col-span-8">
-        <p class="eyebrow" data-hero-item>Interior Design · Furniture · Materials</p>
+        <p class="eyebrow" data-hero-item>Interior Design &amp; Furniture in Ahmedabad</p>
         <h1 class="display-xl mt-6 max-w-[13ch] text-cream" data-split data-hero-title>Spaces Designed Around the Way You Live.</h1>
         <p class="mt-7 max-w-xl text-[1.05rem] text-ivory lg:text-[1.15rem]" data-hero-item>
           From thoughtful 3D interior design to complete turnkey execution, premium furniture, and carefully selected materials — discover everything you need to create beautiful spaces.
@@ -65,10 +77,10 @@ const wide = [true, true, false, false, false, true, true];
       <!-- Floating 3D layers (desktop) -->
       <div class="relative hidden h-[25rem] lg:col-span-4 lg:block" aria-hidden="true" style="transform-style:preserve-3d">
         <div class="absolute right-0 top-0 w-[15rem] overflow-hidden rounded-2xl border border-cream/25 shadow-[var(--shadow-lift)]" data-hero-float="1.5" style="transform-style:preserve-3d">
-          <Img photo="kitchenWood" alt="" ratio={0.8} sizes="240px" widths={[240, 480]} eager />
+          <Img photo="kitchenWood" alt="" ratio={0.8} sizes="240px" widths={[240, 480]} />
         </div>
         <div class="absolute bottom-6 left-0 w-[12.5rem] overflow-hidden rounded-2xl border border-cream/25 shadow-[var(--shadow-lift)]" data-hero-float="2.4">
-          <Img photo="bedroomDark" alt="" ratio={1} sizes="200px" widths={[200, 400]} eager />
+          <Img photo="bedroomDark" alt="" ratio={1} sizes="200px" widths={[200, 400]} />
         </div>
         <div class="absolute bottom-0 right-2 rounded-2xl border border-cream/25 bg-cream/95 px-5 py-4 text-brown shadow-[var(--shadow-lift)] backdrop-blur" data-hero-float="3.2">
           <p class="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-taupe-deep">Curated finishes</p>
@@ -104,7 +116,7 @@ const wide = [true, true, false, false, false, true, true];
         <p class="eyebrow mb-5" data-reveal>Welcome to Shivay Interior Hub</p>
         <h2 class="display-lg" data-split>Design, materials and craftsmanship — together in one place.</h2>
         <p class="lead mt-6" data-reveal>
-          We bring interior design, turnkey execution, customised furniture, wooden and PVC materials, and hardware under one roof. Whether you are planning a complete home, upgrading a single room or sourcing materials, you will find the right starting point here.
+          We bring interior design, turnkey execution, customised furniture, wooden and PVC materials, and hardware under one roof. Whether you are planning a complete home, upgrading a single room or sourcing materials, you will find the right starting point here — visit us in Vastral, Ahmedabad.
         </p>
         <div class="mt-9" data-reveal><a href="/about" class="link-line">About Shivay Interior Hub <ArrowRight size={15} aria-hidden="true" /></a></div>
       </div>

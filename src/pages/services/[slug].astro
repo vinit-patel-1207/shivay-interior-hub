@@ -29,14 +29,15 @@ const serviceSchema = {
   '@type': 'Service',
   name: service.title,
   description: service.short,
-  provider: { '@type': 'Organization', name: site.name, url: site.url },
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: { '@type': 'City', name: site.postal.city },
   url: `${site.url}/services/${service.slug}`,
 };
 ---
 
 <Base
-  title={service.title}
-  description={service.short}
+  title={`${service.title} in Ahmedabad`}
+  description={`${service.short} Shivay Interior Hub, Vastral, Ahmedabad.`}
   image={photoUrl(service.heroImage, 1200, 630)}
   breadcrumbs={crumbs}
   schema={[serviceSchema]}

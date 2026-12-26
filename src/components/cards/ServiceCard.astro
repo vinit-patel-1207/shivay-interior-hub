@@ -5,7 +5,7 @@ import type { PhotoKey } from '@/data/images';
 interface Props { title: string; text: string; image: PhotoKey; href: string; index?: number; wide?: boolean; class?: string }
 const { title, text, image, href, index, wide = false, class: cls = '' } = Astro.props;
 ---
-<a href={href} class:list={['group stage-3d block', cls]} aria-label={`${title} — explore service`}>
+<a href={href} class:list={['group stage-3d block', cls]}>
   <article class="tilt relative overflow-hidden rounded-2xl bg-brown shadow-[var(--shadow-soft)] group-hover:shadow-[var(--shadow-lift)]" data-tilt>
     <div class:list={['frame zoom', wide ? 'aspect-[4/5] sm:aspect-[16/11]' : 'aspect-[4/5]']}>
       <Img photo={image} alt="" ratio={wide ? 1.4 : 0.8} sizes="(min-width:1024px) 45vw, (min-width:640px) 50vw, 100vw" widths={[420, 640, 960, 1280]} />

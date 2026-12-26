@@ -7,7 +7,8 @@
  */
 export const site = {
   name: 'Shivay Interior Hub',
-  url: 'https://shivayinteriorhub.com',
+  /** Must match the live domain exactly (the bare domain redirects to www). */
+  url: 'https://www.shivayinteriorhub.com',
   tagline: 'Design. Furnish. Transform.',
   description:
     'Shivay Interior Hub offers 3D interior design, turnkey projects, customised furniture, wooden and PVC solutions, and hardware materials — wholesale and retail.',
@@ -18,7 +19,15 @@ export const site = {
   phone: '+91 63532 82177',
   email: 'shivayinteriorhub01@gmail.com',
   /** Full postal address (single line or with \n). */
-  address: 'G-1, Vedant Residency,\nNear Maruti Suzuki Showroom,\nVastral, Ahmedabad, Gujarat 382418',
+  address: 'GF-1, Vedant Residency,\nNear Maruti Suzuki Showroom,\nVastral, Ahmedabad, Gujarat 382418',
+  /** Same address in parts, for Google's structured data. */
+  postal: {
+    street: 'GF-1, Vedant Residency, Near Maruti Suzuki Showroom, Vastral',
+    city: 'Ahmedabad',
+    region: 'Gujarat',
+    postalCode: '382418',
+    country: 'IN',
+  },
   /** Business hours, e.g. "Mon – Sat, 10:00 am – 7:00 pm". */
   hours: '',
   /** Google Maps embed URL (the src of the "Embed a map" iframe). */

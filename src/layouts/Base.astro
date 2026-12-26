@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
-import { ClientRouter } from 'astro:transitions';
+import sansFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
 import Header from '@/components/navigation/Header.astro';
 import Footer from '@/components/navigation/Footer.astro';
 import WhatsAppButton from '@/components/common/WhatsAppButton.astro';
@@ -28,7 +29,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), site.url).href;
 const ogImage = image.startsWith('http') ? image : new URL(image, site.url).href;
 
 const sameAs = Object.values(site.social).filter(Boolean);
@@ -36,14 +37,27 @@ const hasVerifiedLocal = Boolean(site.address && site.phone);
 const orgSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': hasVerifiedLocal ? 'HomeAndConstructionBusiness' : 'Organization',
+  '@id': `${site.url}/#business`,
   name: site.name,
-  url: site.url,
+  url: `${site.url}/`,
+  image: new URL('/og-default.jpg', site.url).href,
   logo: new URL('/images/logo/shivay-logo.png', site.url).href,
   description: site.description,
   ...(sameAs.length ? { sameAs } : {}),
   ...(site.phone ? { telephone: site.phone } : {}),
   ...(site.email ? { email: site.email } : {}),
-  ...(hasVerifiedLocal ? { address: { '@type': 'PostalAddress', streetAddress: site.address } } : {}),
+  ...(hasVerifiedLocal ? {
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.postal.street,
+      addressLocality: site.postal.city,
+      addressRegion: site.postal.region,
+      postalCode: site.postal.postalCode,
+      addressCountry: site.postal.country,
+    },
+    hasMap: site.mapLinkUrl,
+    areaServed: { '@type': 'City', name: site.postal.city },
+  } : {}),
   ...(hasVerifiedLocal && site.hours ? { openingHours: site.hours } : {}),
 };
 const crumbSchema = breadcrumbs && {
@@ -60,20 +74,23 @@ const schemas = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#63392C" />
 
+    <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -89,27 +106,9 @@ const schemas = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        function mark(first) {
-          d.classList.add('js');
-          var seen = false;
-          try { seen = sessionStorage.getItem('shivay-loaded') === '1'; sessionStorage.setItem('shivay-loaded', '1'); } catch (e) {}
-          if (seen || !first) d.classList.add('no-loader');
-        }
-        mark(true);
-        document.addEventListener('astro:after-swap', function () { mark(false); });
-      })();
-    </script>
-    <ClientRouter />
   </head>
   <body>
     <a href="#main" class="sr-only-focusable fixed left-4 top-4 z-[300] rounded-full bg-brown px-5 py-3 text-sm font-semibold text-cream">Skip to content</a>
-
-    <div class="brand-loader" aria-hidden="true">
-      <img src="/images/logo/shivay-logo.png" alt="" width="900" height="367" />
-    </div>
 
     <Header solid={solidHeader} />
     <main id="main" tabindex="-1" class="outline-none">

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shivayinteriorhub.com/sitemap-index.xml
+Sitemap: https://www.shivayinteriorhub.com/sitemap-index.xml
